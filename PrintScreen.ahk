@@ -29,6 +29,12 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 
 ::transferss::C:\Users\nateg\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\77E324009958DACF912D4A5555FA9EC159198590\transfers
 
+;; No Underscores ;;
+
+::no un::s/_/ /ge | s/\.\w\+$//e
+
+::re run::gh run rerun $(gh run list --workflow pages.yml --status failure --limit 1 --json databaseId --jq '.[0].databaseId')
+
 ;; standardgalactic ;;
 
 ::ghw::gh workflow run pages.yml --repo standardgalactic/research --ref main
