@@ -29,6 +29,8 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 
 ::transferss::C:\Users\nateg\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\77E324009958DACF912D4A5555FA9EC159198590\transfers
 
+::resume deployment::gh api --method PUT repos/standardgalactic/standardgalactic/pages -f build_type=legacy
+
 ;; No Underscores ;;
 
 ::no un::s/_/ /ge | s/\.\w\+$//e
@@ -1118,7 +1120,7 @@ xor_eq
 
 ::goto::git checkout main
 ::re set::git reset --hard 0478f98189ae613b533f4e4829799354549353e9
-::do ne::git push --force origin main
+::do ne::git push --force-with-lease origin main
 
 
 ;;lynxspace;;
@@ -1783,9 +1785,9 @@ return
 ::latexx::lualatex -interaction=nonstopmode main.tex
 
 ; Compile every .tex file in the directory, twice each (for refs/TOC).
-::makelatex::for file in *.tex; do lualatex -interaction=nonstopmode "$file" && lualatex -interaction=nonstopmode "$file"; done
+::makeluatex::for file in *.tex; do lualatex -interaction=nonstopmode "$file" && lualatex -interaction=nonstopmode "$file"; done
 
-::makex::latexmk -xelatex -interaction=nonstopmode *.tex
+::makelatex::latexmk -xelatex -interaction=nonstopmode *.tex
 
 ::gr::git remote set-url origin git@github.com:standardgalactic/
 
