@@ -25,6 +25,8 @@ SetWorkingDir %A_ScriptDir%  ; Ensures a consistent starting directory.
 
 ::bumpit::git commit --amend --no-edit && git push --force-with-lease
 
+::nobuild::rm *.json *.srt *.tsv *.aux *.fdb_latexmk *.fls *.log *.out
+
 ::gettree::tree -I '.git|build|cache|search-cache|file-list.txt' . > file-list.txt
 
 ::transferss::C:\Users\nateg\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\77E324009958DACF912D4A5555FA9EC159198590\transfers
@@ -2076,6 +2078,8 @@ Return
 
 ::howmany::gh api users/standardgalactic | jq '.total_private_repos + .public_repos'
 
+::?stars::gh repo view --json stargazerCount,forkCount --jq '"Stars: \(.stargazerCount) | Forks: \(.forkCount)"'
+
 ::justsources::gh api users/standardgalactic/repos --paginate | jq -r '.[] | select(.fork == false) | "\(.name): \(.description)"'
 
 ::justnames::gh api users/standardgalactic/repos --paginate | jq -r '.[] | select(.fork == false) | .name'
@@ -2696,6 +2700,8 @@ Return
 
 ;; start local workspace for html
 ::srvr::python3 -m http.server 8000
+
+::lookat::python3 -m http.server 8765     --bind 127.0.0.1     --directory viewer
 
 ::locl::http://localhost:8000
 
